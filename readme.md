@@ -26,9 +26,7 @@ Aplicación web para que los hermanos y familiares que cuidan a una persona comp
 https://e-cuidadores.com (en pruebas: todavía no se aceptan pagos).
 
 ### 0.5. URL o archivo comprimido del repositorio
-La rama de esta entrega, enviada en el formulario del curso. Este repositorio contiene **solo documentación**: el código no se incluye porque la licencia de la plantilla de partida no permite publicarlo.
-
-**Punto de partida:** el proyecto se construye sobre una plantilla comercial de aplicación web (landing, onboarding, páginas legales y una demostración con datos en el navegador), usada bajo su licencia. El trabajo del curso es convertirla en un producto que varias personas usen juntas: alcance, cuentas, base de datos con permisos, invitaciones, sincronización y pruebas.
+La rama de esta entrega, enviada en el formulario del curso. En la Entrega 1 contiene solo documentación (0 % de código).
 
 ---
 
@@ -66,8 +64,6 @@ La rama de esta entrega, enviada en el formulario del curso. Este repositorio co
 
 **Fuera del alcance:** gastos y compras entre cuidadores, acompañamiento emocional, orientación clínica, adjuntar documentos, varios pacientes por cuenta y cobros en línea (quedan para después del curso).
 
-**Estado actual.** F1 a F4 tienen código. La sincronización entre dos cuentas se probó contra un Supabase real. Falta completar la prueba de punta a punta en producción.
-
 ### **1.3. Diseño y experiencia de usuario:**
 
 Recorrido: landing → cinco preguntas de bienvenida con una muestra del resultado → crear cuenta → crear el círculo → «Hoy» (próxima toma) → medicinas, citas, bitácora y familia → resumen para el médico.
@@ -83,17 +79,7 @@ Capturas del sitio publicado (4 de diciembre de 2026), con datos ficticios:
 <img src="docs/entrega-1/05-entrar.png" width="200" alt="Entrar o crear cuenta">
 
 ### **1.4. Instrucciones de instalación:**
-
-Los pasos se ejecutan sobre el repositorio del código (no incluido aquí).
-
-Requisitos: Node 22.18 o superior (se usa Node 24) y, para cuentas reales, un proyecto de Supabase.
-
-1. `npm ci`
-2. Copiar `.env.example` a `.env.local` y completar los valores propios. Nunca se suben al repositorio.
-3. En el editor SQL de Supabase, ejecutar en orden: `schema.sql`, `retencion.sql`, `permisos-service-role.sql`, `datos-reales.sql`, `invitaciones.sql`, `invitaciones-ajustes.sql`, `vigencia-y-correo.sql`, `cron-retencion.sql` y `cerrar-cuenta.sql` (carpeta `supabase/`).
-4. `npm run dev` y abrir http://localhost:3000
-
-Sin Supabase (`conexiones.supabase = false` en `lib/marca.ts`) la aplicación funciona como demostración con datos de ejemplo en el navegador.
+No se exige en la Entrega 1.
 
 ---
 
@@ -182,9 +168,9 @@ flowchart LR
 - **Webhooks y cron** comparan el secreto en tiempo constante y son idempotentes.
 
 ### **2.6. Tests**
+No se exige en la Entrega 1. Estrategia prevista: pruebas unitarias de la lógica clave (Vitest), de integración sobre la base de datos y sus permisos (Vitest y PGlite) y de extremo a extremo del flujo principal (Playwright).
 
-| Tipo | Herramienta | Qué cubre |
-|---|---|---|
+---|---|---|
 | Unitarias | Vitest | Horarios de tomas, resumen, invitaciones, sesión, adaptadores de datos |
 | Integración | Vitest + PGlite (PostgreSQL en memoria) | Permisos RLS, invitaciones, vigencia y cierre de cuenta sobre el SQL real |
 | De extremo a extremo | Playwright + axe | Recorrido principal en móvil y escritorio, accesibilidad y objetivos táctiles |

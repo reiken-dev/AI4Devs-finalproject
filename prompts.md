@@ -64,7 +64,7 @@
 ## 2. Arquitectura del Sistema
 
 ### **2.1. Diagrama de arquitectura:**
-La arquitectura base venía de la plantilla y se completó historia por historia. El diagrama del `readme.md` lo generó Claude a partir del código.
+La arquitectura se completó historia por historia. El diagrama del `readme.md` lo generó Claude a partir del código.
 
 ### **2.2. Descripción de componentes principales:**
 Ver el prompt 1 de la sección 1.
